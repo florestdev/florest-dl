@@ -190,6 +190,7 @@
     .badge-jar { background: rgba(34,197,94,0.15); color: var(--green); }
     .badge-exe { background: rgba(59,130,246,0.15); color: var(--accent-hover); }
     .badge-iso { background: rgba(167,139,250,0.15); color: var(--purple); }
+    .badge-bin { background: rgba(245,158,11,0.15); color: var(--orange); }
 
     .card-desc {
       color: var(--text-muted);
@@ -276,7 +277,7 @@
   <div class="container">
     <header>
       <div class="logo">FlorestDev DL</div>
-      <p class="subtitle">Бинарники проектов FlorestDev — .jar / .exe / .iso</p>
+      <p class="subtitle">Бинарники проектов FlorestDev — .jar / .exe / .iso / .bin</p>
       <div class="links-row">
         <a href="https://github.com/florestdev" target="_blank" rel="noopener">GitHub</a>
         <a href="https://florest.dev" target="_blank" rel="noopener">Сайт</a>
@@ -292,6 +293,7 @@
         <button class="filter-btn" data-filter="jar">.jar</button>
         <button class="filter-btn" data-filter="exe">.exe</button>
         <button class="filter-btn" data-filter="iso">.iso</button>
+        <button class="filter-btn" data-filter="bin">.bin</button>
       </div>
     </div>
 
@@ -377,6 +379,72 @@
         files: [
           { name: "florestos.iso", url: "https://github.com/florestdev/FlorestOS/releases/download/1.0/florestos.iso" }
         ]
+      },
+      {
+        name: "network-audio-esp32",
+        desc: "ESP32 WAV-стриминг через WebSocket + BLE-провижининг Wi-Fi. Прототип интернет-колонки (IoT) с OLED.",
+        type: "bin",
+        version: "v1.0",
+        repo: "https://github.com/florestdev/network-audio-esp32",
+        files: [
+          { name: "audio_from_websocket.ino.merged.bin", url: "https://github.com/florestdev/network-audio-esp32/releases/download/v1.0/audio_from_websocket.ino.merged.bin", ext: "bin" },
+          { name: "audio_from_websocket.ino.bin", url: "https://github.com/florestdev/network-audio-esp32/releases/download/v1.0/audio_from_websocket.ino.bin", ext: "bin" },
+          { name: "audio_from_websocket.ino.bootloader.bin", url: "https://github.com/florestdev/network-audio-esp32/releases/download/v1.0/audio_from_websocket.ino.bootloader.bin", ext: "bin" },
+          { name: "audio_from_websocket.ino.partitions.bin", url: "https://github.com/florestdev/network-audio-esp32/releases/download/v1.0/audio_from_websocket.ino.partitions.bin", ext: "bin" }
+        ]
+      },
+      {
+        name: "charlie_audio_device",
+        desc: "Bluetooth A2DP-колонка на ESP32 + MAX98357A + OLED SSD1306. Метаданные трека, NTP-время.",
+        type: "bin",
+        version: "2.0",
+        repo: "https://github.com/florestdev/charlie_audio_device",
+        files: [
+          { name: "bluetooth_audio.ino.merged.bin", url: "https://github.com/florestdev/charlie_audio_device/releases/download/2.0/bluetooth_audio.ino.merged.bin", ext: "bin" },
+          { name: "bluetooth_audio.ino.bin", url: "https://github.com/florestdev/charlie_audio_device/releases/download/2.0/bluetooth_audio.ino.bin", ext: "bin" },
+          { name: "bluetooth_audio.ino.bootloader.bin", url: "https://github.com/florestdev/charlie_audio_device/releases/download/2.0/bluetooth_audio.ino.bootloader.bin", ext: "bin" },
+          { name: "bluetooth_audio.ino.partitions.bin", url: "https://github.com/florestdev/charlie_audio_device/releases/download/2.0/bluetooth_audio.ino.partitions.bin", ext: "bin" }
+        ]
+      },
+      {
+        name: "Dvizhukha",
+        desc: "Fabric-мод: периодическое появление сущности «khokhol» рядом со случайным игроком + молния. Команда /khokhol.",
+        type: "jar",
+        version: "2.0-SNAPSHOT",
+        repo: "https://github.com/florestdev/Dvizhukha",
+        files: [
+          { name: "Dvizhukha-2.0-SNAPSHOT.jar", url: "https://github.com/florestdev/Dvizhukha/releases/download/2.0-SNAPSHOT/Dvizhukha-2.0-SNAPSHOT.jar" }
+        ]
+      },
+      {
+        name: "Dvizhukha-Forge",
+        desc: "NeoForge-версия мода Dvizhukha (1.21.11 / 21.11.45). Та же механика появления сущности.",
+        type: "jar",
+        version: "2.0-SNAPSHOT",
+        repo: "https://github.com/florestdev/Dvizhukha-Forge",
+        files: [
+          { name: "dvizhukha_forge-2.0-SNAPSHOT.jar", url: "https://github.com/florestdev/Dvizhukha-Forge/releases/download/2.0-SNAPSHOT/dvizhukha_forge-2.0-SNAPSHOT.jar" }
+        ]
+      },
+      {
+        name: "FlorestBanStatesProxy",
+        desc: "Velocity-плагин: блокировка входа и подмена MOTD по стране IP (GeoIP). Белый список, асинхронно.",
+        type: "jar",
+        version: "1.0",
+        repo: "https://github.com/florestdev/FlorestBanStatesProxy",
+        files: [
+          { name: "FlorestBanStatesProxy.jar", url: "https://github.com/florestdev/FlorestBanStatesProxy/releases/download/1.0/FlorestBanStatesProxy.jar" }
+        ]
+      },
+      {
+        name: "AnyaBotFabric",
+        desc: "Fabric-мод: AI-компаньоны Anya / Kira / Masha. Чат, следование, постройка структур, сон. Работает на серверах.",
+        type: "jar",
+        version: "2.0",
+        repo: "https://github.com/florestdev/AnyaBotFabric",
+        files: [
+          { name: "AnyaBotFabric-2.0.jar", url: "https://github.com/florestdev/AnyaBotFabric/releases/download/2.0/AnyaBotFabric-2.0.jar" }
+        ]
       }
     ];
 
@@ -390,6 +458,7 @@
       if (ext === 'jar') return 'badge-jar';
       if (ext === 'exe') return 'badge-exe';
       if (ext === 'iso') return 'badge-iso';
+      if (ext === 'bin') return 'badge-bin';
       return 'badge-jar';
     }
 
@@ -403,6 +472,7 @@
       if (ext === 'jar') return '📦';
       if (ext === 'exe') return '💻';
       if (ext === 'iso') return '💿';
+      if (ext === 'bin') return '🔌';
       return '⬇️';
     }
 
