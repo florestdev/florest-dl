@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FlorestDev DL — Downloads</title>
-  <meta name="description" content="Скачать бинарники проектов FlorestDev: .jar, .exe, .iso" />
+  <meta name="description" content="Скачать бинарники проектов FlorestDev: .jar, .exe, .iso, .bin, .apk" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -22,6 +22,7 @@
       --orange: #f59e0b;
       --purple: #a78bfa;
       --red: #ef4444;
+      --teal: #14b8a6;
       --radius: 12px;
       --shadow: 0 4px 24px rgba(0,0,0,0.35);
     }
@@ -36,7 +37,6 @@
       min-height: 100vh;
     }
 
-    /* subtle grid background */
     body::before {
       content: '';
       position: fixed;
@@ -95,7 +95,6 @@
     }
     .links-row a:hover { color: var(--accent-hover); }
 
-    /* Filters */
     .toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -142,7 +141,6 @@
       color: var(--accent-hover);
     }
 
-    /* Cards */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -191,6 +189,7 @@
     .badge-exe { background: rgba(59,130,246,0.15); color: var(--accent-hover); }
     .badge-iso { background: rgba(167,139,250,0.15); color: var(--purple); }
     .badge-bin { background: rgba(245,158,11,0.15); color: var(--orange); }
+    .badge-apk { background: rgba(20,184,166,0.15); color: var(--teal); }
 
     .card-desc {
       color: var(--text-muted);
@@ -277,7 +276,7 @@
   <div class="container">
     <header>
       <div class="logo">FlorestDev DL</div>
-      <p class="subtitle">Бинарники проектов FlorestDev — .jar / .exe / .iso / .bin</p>
+      <p class="subtitle">Бинарники проектов FlorestDev — .jar / .exe / .iso / .bin / .apk</p>
       <div class="links-row">
         <a href="https://github.com/florestdev" target="_blank" rel="noopener">GitHub</a>
         <a href="https://florest.dev" target="_blank" rel="noopener">Сайт</a>
@@ -294,19 +293,20 @@
         <button class="filter-btn" data-filter="exe">.exe</button>
         <button class="filter-btn" data-filter="iso">.iso</button>
         <button class="filter-btn" data-filter="bin">.bin</button>
+        <button class="filter-btn" data-filter="apk">.apk</button>
       </div>
     </div>
 
     <div class="grid" id="grid"></div>
 
     <footer>
-      Данные собраны с релизов <a href="https://github.com/florestdev" target="_blank" rel="noopener">github.com/florestdev</a>.<br />
-      <a href="https://florest.dev" target="_blank" rel="noopener">florest.dev</a>.<br />
+      <a href="https://florest.dev" target="_blank" rel="noopener">florest.dev</a>
     </footer>
   </div>
 
   <script>
     const PROJECTS = [
+      // ===== florestdev =====
       {
         name: "FlorestTelegramPro",
         desc: "Плагин-мост Minecraft ↔ Telegram (аналог DiscordSRV). Поддержка Folia, 2FA, PlaceholderAPI, фото→карты.",
@@ -445,6 +445,310 @@
         files: [
           { name: "AnyaBotFabric-2.0.jar", url: "https://github.com/florestdev/AnyaBotFabric/releases/download/2.0/AnyaBotFabric-2.0.jar" }
         ]
+      },
+
+      // ===== FlorestMCServer =====
+      {
+        name: "PvoPlugin",
+        desc: "Плагин на ракеты и ядерки. С поддержкой FlorestRollback.",
+        type: "jar",
+        version: "1.5.6",
+        repo: "https://github.com/FlorestMCServer/PvoPlugin",
+        files: [
+          { name: "PvoPlugin.jar", url: "https://github.com/FlorestMCServer/PvoPlugin/releases/download/1.5.6/PvoPlugin.jar" }
+        ]
+      },
+      {
+        name: "FlorestRollback",
+        desc: "Плагин на откат действий. Лучше CoreProtect по производительности на Folia и других ядрах.",
+        type: "jar",
+        version: "1.5",
+        repo: "https://github.com/FlorestMCServer/FlorestRollback",
+        files: [
+          { name: "florestrollback-1.5.jar", url: "https://github.com/FlorestMCServer/FlorestRollback/releases/download/1.5/florestrollback-1.5.jar" }
+        ]
+      },
+      {
+        name: "Taxes",
+        desc: "Плагин на налоги с интеграцией PassportManager и Vault.",
+        type: "jar",
+        version: "1.0",
+        repo: "https://github.com/FlorestMCServer/Taxes",
+        files: [
+          { name: "Taxes-1.0.jar", url: "https://github.com/FlorestMCServer/Taxes/releases/download/1.0/Taxes-1.0.jar" }
+        ]
+      },
+      {
+        name: "FPVDrones",
+        desc: "Плагин на FPV-дроны. Требуются FlorestRollback и Vault. Команда: /fpv <игрок>.",
+        type: "jar",
+        version: "1.0",
+        repo: "https://github.com/FlorestMCServer/FPVDrones",
+        files: [
+          { name: "FPVDrones.jar", url: "https://github.com/FlorestMCServer/FPVDrones/releases/download/1.0/FPVDrones.jar" }
+        ]
+      },
+      {
+        name: "MagnetiteTowers",
+        desc: "Wireless RedStone: магнетитовые вышки раздают редстоун-сигнал на любые расстояния по частоте.",
+        type: "jar",
+        version: "1.0",
+        repo: "https://github.com/FlorestMCServer/MagnetiteTowers",
+        files: [
+          { name: "MagnetiteTowers.jar", url: "https://github.com/FlorestMCServer/MagnetiteTowers/releases/download/1.0/MagnetiteTowers.jar" }
+        ]
+      },
+      {
+        name: "PassportManager",
+        desc: "Управление паспортами игроков в Minecraft.",
+        type: "jar",
+        version: "3.0",
+        repo: "https://github.com/FlorestMCServer/PassportManager",
+        files: [
+          { name: "passportmanager.jar", url: "https://github.com/FlorestMCServer/PassportManager/releases/download/3.0/passportmanager.jar" }
+        ]
+      },
+      {
+        name: "FlorestMarkers",
+        desc: "Точки на карте BlueMap (аналог Google Maps). /map add <название>. Поддержка Folia.",
+        type: "jar",
+        version: "4.0",
+        repo: "https://github.com/FlorestMCServer/FlorestMarkers",
+        files: [
+          { name: "florestmarkers.jar", url: "https://github.com/FlorestMCServer/FlorestMarkers/releases/download/4.0/florestmarkers.jar" }
+        ]
+      },
+      {
+        name: "ChanSearcher",
+        desc: "Плагин для поиска аниме-картинок через специальный API. Работа не гарантируется.",
+        type: "jar",
+        version: "2.0",
+        repo: "https://github.com/FlorestMCServer/ChanSearcher",
+        files: [
+          { name: "ChanSearcher.jar", url: "https://github.com/FlorestMCServer/ChanSearcher/releases/download/2.0/ChanSearcher.jar" }
+        ]
+      },
+      {
+        name: "WarManager",
+        desc: "WarManager + интеграция с PassportManager.",
+        type: "jar",
+        version: "1.0",
+        repo: "https://github.com/FlorestMCServer/WarManager",
+        files: [
+          { name: "WarManager.jar", url: "https://github.com/FlorestMCServer/WarManager/releases/download/1.0/WarManager.jar" }
+        ]
+      },
+      {
+        name: "SlavePlugin",
+        desc: "Плагин на рабов для игроков. Интеграция с Vault.",
+        type: "jar",
+        version: "1.0",
+        repo: "https://github.com/FlorestMCServer/SlavePlugin",
+        files: [
+          { name: "SlavePlugin.jar", url: "https://github.com/FlorestMCServer/SlavePlugin/releases/download/1.0/SlavePlugin.jar" }
+        ]
+      },
+      {
+        name: "SchematicHelper (MCServer)",
+        desc: "Простой плагин для вставки schematic.",
+        type: "jar",
+        version: "1.0",
+        repo: "https://github.com/FlorestMCServer/SchematicHelper",
+        files: [
+          { name: "SchematicHelper.jar", url: "https://github.com/FlorestMCServer/SchematicHelper/releases/download/1.0/SchematicHelper.jar" }
+        ]
+      },
+      {
+        name: "RecycleManager",
+        desc: "Переработка предметов для игроков.",
+        type: "jar",
+        version: "1.0",
+        repo: "https://github.com/FlorestMCServer/RecycleManager",
+        files: [
+          { name: "RecycleManager.jar", url: "https://github.com/FlorestMCServer/RecycleManager/releases/download/1.0/RecycleManager.jar" }
+        ]
+      },
+      {
+        name: "PrefixBuy",
+        desc: "Покупка префиксов. Интеграция с Vault.",
+        type: "jar",
+        version: "1.0",
+        repo: "https://github.com/FlorestMCServer/PrefixBuy",
+        files: [
+          { name: "PrefixBuy.jar", url: "https://github.com/FlorestMCServer/PrefixBuy/releases/download/1.0/PrefixBuy.jar" }
+        ]
+      },
+      {
+        name: "GiftMaker",
+        desc: "Автовыдача мемов в инвентарь.",
+        type: "jar",
+        version: "1.0",
+        repo: "https://github.com/FlorestMCServer/GiftMaker",
+        files: [
+          { name: "giftmaker.jar", url: "https://github.com/FlorestMCServer/GiftMaker/releases/download/1.0/giftmaker.jar" }
+        ]
+      },
+      {
+        name: "GeoPlayer",
+        desc: "Простой чекер IP/VPN/Proxy и альт-аккаунтов.",
+        type: "jar",
+        version: "1.0",
+        repo: "https://github.com/FlorestMCServer/GeoPlayer",
+        files: [
+          { name: "geoplayer.jar", url: "https://github.com/FlorestMCServer/GeoPlayer/releases/download/1.0/geoplayer.jar" }
+        ]
+      },
+      {
+        name: "FoliaChunky",
+        desc: "Аналог Chunky, но для Folia.",
+        type: "jar",
+        version: "1.0",
+        repo: "https://github.com/FlorestMCServer/FoliaChunky",
+        files: [
+          { name: "FoliaChunky.jar", url: "https://github.com/FlorestMCServer/FoliaChunky/releases/download/1.0/FoliaChunky.jar" }
+        ]
+      },
+      {
+        name: "CountryBroadcaster",
+        desc: "Broadcast для участников страны. Работает только с PassportManager.",
+        type: "jar",
+        version: "1.0",
+        repo: "https://github.com/FlorestMCServer/CountryBroadcaster",
+        files: [
+          { name: "CountryBroadcaster.jar", url: "https://github.com/FlorestMCServer/CountryBroadcaster/releases/download/1.0/CountryBroadcaster.jar" }
+        ]
+      },
+      {
+        name: "AutoSaving",
+        desc: "Автосохранение игроков и карт. Bukkit.",
+        type: "jar",
+        version: "1.0",
+        repo: "https://github.com/FlorestMCServer/AutoSaving",
+        files: [
+          { name: "AutoSaving.jar", url: "https://github.com/FlorestMCServer/AutoSaving/releases/download/1.0/AutoSaving.jar" }
+        ]
+      },
+      {
+        name: "AntiCreativeAbuse",
+        desc: "Ограничения для игроков, которые пытаются продавать предметы из креатива.",
+        type: "jar",
+        version: "1.0",
+        repo: "https://github.com/FlorestMCServer/AntiCreativeAbuse",
+        files: [
+          { name: "AntiCreativeAbuse.jar", url: "https://github.com/FlorestMCServer/AntiCreativeAbuse/releases/download/1.0/AntiCreativeAbuse.jar" }
+        ]
+      },
+      {
+        name: "AntiBot",
+        desc: "Простая капча. Сейчас не используется.",
+        type: "jar",
+        version: "1.0",
+        repo: "https://github.com/FlorestMCServer/AntiBot",
+        files: [
+          { name: "AntiBot.jar", url: "https://github.com/FlorestMCServer/AntiBot/releases/download/1.0/AntiBot.jar" }
+        ]
+      },
+      {
+        name: "Casino",
+        desc: "Казино. Слоты.",
+        type: "jar",
+        version: "1.0",
+        repo: "https://github.com/FlorestMCServer/Casino",
+        files: [
+          { name: "CasinoPlugin.jar", url: "https://github.com/FlorestMCServer/Casino/releases/download/1.0/CasinoPlugin.jar" }
+        ]
+      },
+
+      // ===== FlorestDevAndroid =====
+      {
+        name: "RPCMaker-Android",
+        desc: "Приложение для создания красивой Discord Rich Presence с телефона на Android.",
+        type: "apk",
+        version: "1.0",
+        repo: "https://github.com/FlorestDevAndroid/RPCMaker-Android",
+        files: [
+          { name: "app-release.apk", url: "https://github.com/FlorestDevAndroid/RPCMaker-Android/releases/download/1.0/app-release.apk", ext: "apk" }
+        ]
+      },
+      {
+        name: "FlorestMessenger",
+        desc: "Официальный мобильный клиент мессенджера FlorestMessenger.",
+        type: "apk",
+        version: "1.0-VIKTORIA",
+        repo: "https://github.com/FlorestDevAndroid/FlorestMessenger",
+        files: [
+          { name: "app-release.apk", url: "https://github.com/FlorestDevAndroid/FlorestMessenger/releases/download/1.0-VIKTORIA/app-release.apk", ext: "apk" }
+        ]
+      },
+      {
+        name: "TrafficSpy",
+        desc: "Показывает, к каким доменам подключаются приложения и службы на телефоне.",
+        type: "apk",
+        version: "1.0",
+        repo: "https://github.com/FlorestDevAndroid/TrafficSpy",
+        files: [
+          { name: "app-release.apk", url: "https://github.com/FlorestDevAndroid/TrafficSpy/releases/download/1.0/app-release.apk", ext: "apk" }
+        ]
+      },
+      {
+        name: "snake",
+        desc: "Игра «Змейка» для Android. Доступна в RuStore.",
+        type: "apk",
+        version: "1.0",
+        repo: "https://github.com/FlorestDevAndroid/snake",
+        files: [
+          { name: "app-release.apk", url: "https://github.com/FlorestDevAndroid/snake/releases/download/1.0/app-release.apk", ext: "apk" }
+        ]
+      },
+      {
+        name: "tetris",
+        desc: "Тетрис для Android. Доступен в RuStore.",
+        type: "apk",
+        version: "1.0",
+        repo: "https://github.com/FlorestDevAndroid/tetris",
+        files: [
+          { name: "app-release.apk", url: "https://github.com/FlorestDevAndroid/tetris/releases/download/1.0/app-release.apk", ext: "apk" }
+        ]
+      },
+      {
+        name: "FreeAI",
+        desc: "Бесплатный безлимитный Google AI (Gemini) с возможностью прикреплять исходники (.c, .java, .py и т.д.).",
+        type: "apk",
+        version: "1.0",
+        repo: "https://github.com/FlorestDevAndroid/FreeAI",
+        files: [
+          { name: "app-release.apk", url: "https://github.com/FlorestDevAndroid/FreeAI/releases/download/1.0/app-release.apk", ext: "apk" }
+        ]
+      },
+      {
+        name: "SocialDownload",
+        desc: "Скачивание видео с YouTube / RuTube и других платформ через yt-dlp.",
+        type: "apk",
+        version: "1.0",
+        repo: "https://github.com/FlorestDevAndroid/SocialDownload",
+        files: [
+          { name: "app-release.apk", url: "https://github.com/FlorestDevAndroid/SocialDownload/releases/download/1.0/app-release.apk", ext: "apk" }
+        ]
+      },
+      {
+        name: "fm_server",
+        desc: "Серверная часть FlorestMessenger.",
+        type: "apk",
+        version: "1.0",
+        repo: "https://github.com/FlorestDevAndroid/fm_server",
+        files: [
+          { name: "app-release.apk", url: "https://github.com/FlorestDevAndroid/fm_server/releases/download/1.0/app-release.apk", ext: "apk" }
+        ]
+      },
+      {
+        name: "fm_client",
+        desc: "Клиентская часть FlorestMessenger.",
+        type: "apk",
+        version: "1.0",
+        repo: "https://github.com/FlorestDevAndroid/fm_client",
+        files: [
+          { name: "app-release.apk", url: "https://github.com/FlorestDevAndroid/fm_client/releases/download/1.0/app-release.apk", ext: "apk" }
+        ]
       }
     ];
 
@@ -459,6 +763,7 @@
       if (ext === 'exe') return 'badge-exe';
       if (ext === 'iso') return 'badge-iso';
       if (ext === 'bin') return 'badge-bin';
+      if (ext === 'apk') return 'badge-apk';
       return 'badge-jar';
     }
 
@@ -473,6 +778,7 @@
       if (ext === 'exe') return '💻';
       if (ext === 'iso') return '💿';
       if (ext === 'bin') return '🔌';
+      if (ext === 'apk') return '📱';
       return '⬇️';
     }
 
