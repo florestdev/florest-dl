@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlorestDev DL — Downloads</title>
+  <meta name="description" content="Скачать бинарники проектов FlorestDev: .jar, .exe, .iso" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --bg-card: #121821;
+      --bg-card-hover: #18202b;
+      --border: #1e2a38;
+      --text: #e6edf3;
+      --text-muted: #8b9bb0;
+      --accent: #3b82f6;
+      --accent-hover: #60a5fa;
+      --green: #22c55e;
+      --orange: #f59e0b;
+      --purple: #a78bfa;
+      --red: #ef4444;
+      --radius: 12px;
+      --shadow: 0 4px 24px rgba(0,0,0,0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    /* subtle grid background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(59,130,246,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59,130,246,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .logo {
+      font-size: 2.4rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, #60a5fa, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      margin-top: 0.4rem;
+      font-size: 1.05rem;
+    }
+
+    .links-row {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 1.25rem;
+    }
+
+    .links-row a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+    .links-row a:hover { color: var(--accent-hover); }
+
+    /* Filters */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+      align-items: center;
+    }
+
+    .search {
+      flex: 1;
+      min-width: 200px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem 1rem;
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .search:focus { border-color: var(--accent); }
+
+    .filter-btns {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .filter-btn:hover { border-color: var(--accent); color: var(--text); }
+    .filter-btn.active {
+      background: rgba(59,130,246,0.15);
+      border-color: var(--accent);
+      color: var(--accent-hover);
+    }
+
+    /* Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      transition: background 0.15s, border-color 0.15s, transform 0.15s;
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover {
+      background: var(--bg-card-hover);
+      border-color: #2a3a4d;
+      transform: translateY(-2px);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.25rem 0.55rem;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .badge-jar { background: rgba(34,197,94,0.15); color: var(--green); }
+    .badge-exe { background: rgba(59,130,246,0.15); color: var(--accent-hover); }
+    .badge-iso { background: rgba(167,139,250,0.15); color: var(--purple); }
+
+    .card-desc {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      flex: 1;
+    }
+
+    .card-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .downloads {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .dl-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(59,130,246,0.1);
+      border: 1px solid rgba(59,130,246,0.25);
+      color: var(--accent-hover);
+      text-decoration: none;
+      padding: 0.55rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: all 0.15s;
+    }
+    .dl-btn:hover {
+      background: rgba(59,130,246,0.2);
+      border-color: var(--accent);
+    }
+    .dl-btn .icon {
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+    .dl-btn .fname {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .repo-link {
+      margin-top: 0.85rem;
+      font-size: 0.8rem;
+    }
+    .repo-link a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+    .repo-link a:hover { color: var(--accent); }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3rem;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+
+    @media (max-width: 600px) {
+      .logo { font-size: 1.8rem; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">FlorestDev DL</div>
+      <p class="subtitle">Бинарники проектов FlorestDev — .jar / .exe / .iso</p>
+      <div class="links-row">
+        <a href="https://github.com/florestdev" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://florest.dev" target="_blank" rel="noopener">Сайт</a>
+        <a href="https://t.me/florestchannel" target="_blank" rel="noopener">Telegram</a>
+        <a href="https://www.donationalerts.com/r/florestdev4185" target="_blank" rel="noopener">Donate</a>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <input type="search" class="search" id="search" placeholder="Поиск по названию..." autocomplete="off" />
+      <div class="filter-btns">
+        <button class="filter-btn active" data-filter="all">Все</button>
+        <button class="filter-btn" data-filter="jar">.jar</button>
+        <button class="filter-btn" data-filter="exe">.exe</button>
+        <button class="filter-btn" data-filter="iso">.iso</button>
+      </div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <footer>
+      Данные собраны с релизов <a href="https://github.com/florestdev" target="_blank" rel="noopener">github.com/florestdev</a>.<br />
+      SPA для GitHub Pages · Unlicense
+    </footer>
+  </div>
+
+  <script>
+    const PROJECTS = [
+      {
+        name: "FlorestTelegramPro",
+        desc: "Плагин-мост Minecraft ↔ Telegram (аналог DiscordSRV). Поддержка Folia, 2FA, PlaceholderAPI, фото→карты.",
+        type: "jar",
+        version: "15.0-stable",
+        repo: "https://github.com/florestdev/floresttelegramprominecraft",
+        files: [
+          { name: "floresttelegrampro.jar", url: "https://github.com/florestdev/floresttelegramprominecraft/releases/download/15.0-stable/floresttelegrampro.jar" }
+        ]
+      },
+      {
+        name: "FlorestDiscordPro",
+        desc: "Мощный плагин интеграции Minecraft-сервера с Discord. Мониторинг, управление, 2FA, интеграция с TelegramPro.",
+        type: "jar",
+        version: "v1.4",
+        repo: "https://github.com/florestdev/florestdiscordpro",
+        files: [
+          { name: "FlorestDiscordPro-1.4.jar", url: "https://github.com/florestdev/florestdiscordpro/releases/download/v1.4/FlorestDiscordPro-1.4.jar" },
+          { name: "original-FlorestDiscordPro-1.4.jar", url: "https://github.com/florestdev/florestdiscordpro/releases/download/v1.4/original-FlorestDiscordPro-1.4.jar" }
+        ]
+      },
+      {
+        name: "AIModerator",
+        desc: "ИИ-модератор для чата Minecraft-сервера. Анализ сообщений, табличек и книг по правилам из config.yml.",
+        type: "jar",
+        version: "1.1",
+        repo: "https://github.com/florestdev/AIModerator",
+        files: [
+          { name: "AIModerator.jar", url: "https://github.com/florestdev/AIModerator/releases/download/1.1/AIModerator.jar" }
+        ]
+      },
+      {
+        name: "SchematicHelper",
+        desc: "Плагин для серверов, которым нужно быстро и удобно вставлять красивые постройки (schematics).",
+        type: "jar",
+        version: "1.0-fixed",
+        repo: "https://github.com/florestdev/SchematicHelper",
+        files: [
+          { name: "SchematicHelper.jar", url: "https://github.com/florestdev/SchematicHelper/releases/download/1.0-fixed/SchematicHelper.jar" }
+        ]
+      },
+      {
+        name: "RPCMaker",
+        desc: "Приложение для создания красивого Discord Rich Presence. Есть jar и готовый .exe.",
+        type: "mixed",
+        version: "1.0.0",
+        repo: "https://github.com/florestdev/RPCMaker",
+        files: [
+          { name: "RPCMaker-1.0.0.exe", url: "https://github.com/florestdev/RPCMaker/releases/download/1.0.0/RPCMaker-1.0.0.exe", ext: "exe" },
+          { name: "rpc-maker-1.0-SNAPSHOT-all.jar", url: "https://github.com/florestdev/RPCMaker/releases/download/1.0.0/rpc-maker-1.0-SNAPSHOT-all.jar", ext: "jar" }
+        ]
+      },
+      {
+        name: "YouTubeDownloader",
+        desc: "Простое приложение для скачивания видео с YouTube. Не используйте поверх VPN.",
+        type: "mixed",
+        version: "1.0",
+        repo: "https://github.com/florestdev/YouTubeDownloader",
+        files: [
+          { name: "YouTube.Downloader-1.0.exe", url: "https://github.com/florestdev/YouTubeDownloader/releases/download/1.0/YouTube.Downloader-1.0.exe", ext: "exe" },
+          { name: "YouTubeDownloader-1.0-SNAPSHOT-all.jar", url: "https://github.com/florestdev/YouTubeDownloader/releases/download/1.0/YouTubeDownloader-1.0-SNAPSHOT-all.jar", ext: "jar" }
+        ]
+      },
+      {
+        name: "FlorestOS",
+        desc: "Минималистичная 32-bit x86 ОС для сетевых тестов и packet-games. Live-CD, свой TCP/IP-стек и язык FlorestNET++.",
+        type: "iso",
+        version: "1.0",
+        repo: "https://github.com/florestdev/FlorestOS",
+        files: [
+          { name: "florestos.iso", url: "https://github.com/florestdev/FlorestOS/releases/download/1.0/florestos.iso" }
+        ]
+      }
+    ];
+
+    const grid = document.getElementById('grid');
+    const searchInput = document.getElementById('search');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    let currentFilter = 'all';
+    let query = '';
+
+    function badgeClass(ext) {
+      if (ext === 'jar') return 'badge-jar';
+      if (ext === 'exe') return 'badge-exe';
+      if (ext === 'iso') return 'badge-iso';
+      return 'badge-jar';
+    }
+
+    function getExt(file) {
+      if (file.ext) return file.ext;
+      const m = file.name.match(/\.(\w+)$/);
+      return m ? m[1].toLowerCase() : 'bin';
+    }
+
+    function iconFor(ext) {
+      if (ext === 'jar') return '📦';
+      if (ext === 'exe') return '💻';
+      if (ext === 'iso') return '💿';
+      return '⬇️';
+    }
+
+    function matchesFilter(project) {
+      if (currentFilter === 'all') return true;
+      return project.files.some(f => getExt(f) === currentFilter);
+    }
+
+    function matchesSearch(project) {
+      if (!query) return true;
+      const q = query.toLowerCase();
+      return project.name.toLowerCase().includes(q) ||
+             project.desc.toLowerCase().includes(q) ||
+             project.files.some(f => f.name.toLowerCase().includes(q));
+    }
+
+    function render() {
+      const list = PROJECTS.filter(p => matchesFilter(p) && matchesSearch(p));
+      if (!list.length) {
+        grid.innerHTML = '<div class="empty">Ничего не найдено</div>';
+        return;
+      }
+
+      grid.innerHTML = list.map(p => {
+        const mainExt = p.type === 'mixed' ? getExt(p.files[0]) : p.type;
+        const filesHtml = p.files
+          .filter(f => currentFilter === 'all' || getExt(f) === currentFilter)
+          .map(f => {
+            const ext = getExt(f);
+            return `
+              <a class="dl-btn" href="${f.url}" target="_blank" rel="noopener" download>
+                <span class="icon">${iconFor(ext)}</span>
+                <span class="fname">${f.name}</span>
+              </a>`;
+          }).join('');
+
+        return `
+          <article class="card" data-type="${p.type}">
+            <div class="card-header">
+              <h2 class="card-title">${p.name}</h2>
+              <span class="badge ${badgeClass(mainExt)}">${mainExt.toUpperCase()}</span>
+            </div>
+            <p class="card-desc">${p.desc}</p>
+            <div class="card-meta">v${p.version}</div>
+            <div class="downloads">${filesHtml}</div>
+            <div class="repo-link">
+              <a href="${p.repo}" target="_blank" rel="noopener">Репозиторий →</a>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    searchInput.addEventListener('input', e => {
+      query = e.target.value.trim();
+      render();
+    });
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        render();
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>
